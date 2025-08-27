@@ -46,13 +46,14 @@ def get_task(filter_type='all', sort_by=None, sort_order='asc'):
     conn.close()
     return tasks
 
-
 def delete_task(task_id):
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-    cursor.execute(queries.DELETE_TASK, (task_id,))
+    cursor.execute("DELETE FROM tasks")
     conn.commit()
     conn.close()
+
+
 
 
 def update_task(task_id, new_task=None, completed=None):

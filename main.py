@@ -39,15 +39,21 @@ def main(page: ft.Page):
             task_field.read_only = True
             task_field.update()
 
+        def delete_task(_):
+            main_db.delete_task(task_id)  
+            load_task()
+
         edit_button = ft.IconButton(icon=ft.Icons.EDIT, tooltip='Редактировать', on_click=enable_edit)
         save_button = ft.IconButton(icon=ft.Icons.SAVE, on_click=save_task)
+        delete_button = ft.IconButton(icon=ft.Icons.DELETE, tooltip='Удалить', on_click=delete_task)
 
         row = ft.Column([
             ft.Row([
                 task_checkbox,
                 task_field,
                 edit_button,
-                save_button
+                save_button,
+                delete_button
             ]),
             date_text
         ])
@@ -69,17 +75,15 @@ def main(page: ft.Page):
         filter_type = filter_value
         load_task()
 
-    # Новые функции для сортировки
     def toggle_sort_date(_):
         nonlocal sort_by, sort_order
         if sort_by == "date":
-            # Переключаем порядок
             sort_order = "desc" if sort_order == "asc" else "asc"
         else:
             sort_by = "date"
             sort_order = "asc"
         load_task()
-
+    
     def toggle_sort_status(_):
         nonlocal sort_by, sort_order
         if sort_by == "status":
@@ -116,3 +120,4 @@ def main(page: ft.Page):
 if __name__ == '__main__':
     main_db.init_db()
     ft.app(target=main)
+
